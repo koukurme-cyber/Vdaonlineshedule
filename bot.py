@@ -177,7 +177,7 @@ ONLINE_SCHEDULE = {
         ("09:00", "Доверие", "https://t.me/VDADoverie"),
         ("12:00", "День за днём", "https://t.me/+BwAsiX1KsGljZjQy"),
         ("14:00", "Венеция", "https://t.me/vda_venecia"),
-        ("18:00", "ВДА «Весь мир»", "https://t.me/+zfYoUgHPiVRhN2Iy"),
+        ("18:00", "ВДА «Весь мир»", "https://t.me/+0XuNJ6cjfEdhNjEy"),
         ("18:00", "Весна", "https://t.me/vdavesna_2021"),
         ("19:00", "Девчата", "https://t.me/+FKs5HqhF711iZTli"),
         ("19:00", "Рассвет", "https://t.me/+OOw9IMnM5x1hNDJi"),
@@ -433,6 +433,8 @@ def normalize_group_payload(groups) -> Dict[str, dict]:
         if not group_type:
             continue
         info = payload.get("info") if isinstance(payload.get("info"), dict) else {}
+        if group_type == "live" and name == "Вива ла ВиДА":
+            name = "Вива ла ВиДА Борн"
         normalized[name] = {"type": group_type, "info": info}
     return normalized
 
